@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduVision Academy - Learn. Grow. Succeed.</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Poppins', sans-serif; color: #1a1a2e; line-height: 1.6; overflow-x: hidden; }
+
+  header {
+    background: rgba(15, 52, 96, 0.97);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+  header h1 { font-size: 26px; letter-spacing: 1px; font-weight: 800; }
+  header h1 span { color: #e94560; }
+  nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 15px;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s;
+  }
+  nav a:not(.hub-link)::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #e94560;
+    transition: width 0.3s;
+  }
+  nav a:not(.hub-link):hover::after { width: 100%; }
+  nav a:hover { color: #e94560; }
+  nav a.hub-link {
+    background: linear-gradient(90deg, #e94560, #ff6b81);
+    padding: 9px 18px;
+    border-radius: 25px;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(233,69,96,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  nav a.hub-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(233,69,96,0.6);
+    color: #fff;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, rgba(15,52,96,0.88), rgba(233,69,96,0.75)),
+      url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1600') center/cover;
+    color: #fff;
+    text-align: center;
+    padding: 140px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: rgba(233,69,96,0.25);
+    border-radius: 50%;
+    filter: blur(80px);
+    top: -100px;
+    right: -100px;
+    animation: float 8s ease-in-out infinite;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(0,229,255,0.2);
+    border-radius: 50%;
+    filter: blur(80px);
+    bottom: -80px;
+    left: -80px;
+    animation: float 8s ease-in-out infinite reverse;
+  }
+  @keyframes float {
+    0%, 100% { transform: translate(0,0); }
+    50% { transform: translate(30px, -30px); }
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero h2 { font-size: 52px; margin-bottom: 15px; font-weight: 800; animation: fadeUp 1s ease; }
+  .hero p { font-size: 20px; max-width: 620px; margin: 0 auto 35px; opacity: 0.95; animation: fadeUp 1s ease 0.2s both; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    background: #e94560;
+    color: #fff;
+    padding: 15px 38px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s;
+    box-shadow: 0 6px 20px rgba(233,69,96,0.4);
+  }
+  .btn:hover { background: #c73650; transform: translateY(-3px); box-shadow: 0 10px 25px rgba(233,69,96,0.6); }
+  .btn-outline {
+    background: transparent;
+    border: 2px solid #fff;
+    box-shadow: none;
+  }
+  .btn-outline:hover { background: #fff; color: #0f3460; }
+
+  section { padding: 80px 40px; }
+  .section-title {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 15px;
+    color: #0f3460;
+    font-weight: 800;
+  }
+  .section-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 50px;
+    font-size: 17px;
+  }
+
+  .stats-banner {
+    background: linear-gradient(90deg, #0f3460, #e94560);
+    color: #fff;
+    padding: 50px 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 30px;
+    text-align: center;
+  }
+  .stat-item h3 { font-size: 42px; font-weight: 800; }
+  .stat-item p { font-size: 15px; opacity: 0.9; }
+
+  .about {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    max-width: 1150px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+  .about img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  }
+  .about-text { flex: 1; min-width: 300px; }
+  .about-text h3 { font-size: 30px; margin-bottom: 18px; color: #0f3460; }
+  .about-text p { margin-bottom: 18px; color: #555; font-size: 16px; }
+  .about-features { list-style: none; margin-bottom: 25px; }
+  .about-features li {
+    padding: 8px 0;
+    color: #333;
+    font-size: 15px;
+  }
+  .about-features li::before {
+    content: '✓ ';
+    color: #e94560;
+    font-weight: bold;
+    margin-right: 8px;
+  }
+
+  .courses { background: #f4f6fb; }
+  .course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1150px;
+    margin: 0 auto;
+  }
+  .course-card {
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: all 0.4s;
+    position: relative;
+  }
+  .course-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+  .course-card img { width: 100%; height: 190px; object-fit: cover; transition: transform 0.5s; }
+  .course-card:hover img { transform: scale(1.08); }
+  .course-card .content { padding: 22px; }
+  .course-card .tag {
+    display: inline-block;
+    background: #e94560;
+    color: #fff;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .course-card h4 { color: #0f3460; margin-bottom: 10px; font-size: 20px; }
+  .course-card p { font-size: 14px; color: #666; line-height: 1.5; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    max-width: 1150px;
+    margin: 0 auto;
+  }
+  .feature-box {
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    transition: all 0.3s;
+    border-top: 4px solid #e94560;
+  }
+  .feature-box:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(0,0,0,0.12); }
+  .feature-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 18px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #0f3460, #e94560);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+  }
+  .feature-box h4 { color: #0f3460; margin-bottom: 10px; font-size: 19px; }
+  .feature-box p { font-size: 14px; color: #666; }
+
+  .testimonials { background: #0f3460; color: #fff; }
+  .testimonials .section-title { color: #fff; }
+  .testimonials .section-subtitle { color: #b8c2d9; }
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1150px;
+    margin: 0 auto;
+  }
+  .testimonial {
+    background: rgba(255,255,255,0.08);
+    padding: 30px 25px;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s;
+  }
+  .testimonial:hover { transform: translateY(-5px); border-color: #e94560; }
+  .testimonial .stars { color: #ffc107; font-size: 18px; margin-bottom: 12px; }
+  .testimonial p { font-style: italic; margin-bottom: 18px; line-height: 1.6; }
+  .testimonial h5 { color: #e94560; font-weight: 700; }
+  .testimonial small { color: #b8c2d9; font-size: 13px; }
+
+  .cta-section {
+    background: linear-gradient(135deg, #0f3460, #e94560);
+    color: #fff;
+    text-align: center;
+    padding: 80px 20px;
+  }
+  .cta-section h2 { font-size: 36px; margin-bottom: 15px; }
+  .cta-section p { font-size: 18px; margin-bottom: 30px; opacity: 0.95; }
+
+  .contact { text-align: center; max-width: 700px; margin: 0 auto; }
+  .contact p { margin-bottom: 30px; color: #666; }
+  .contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s;
+  }
+  .contact-form input:focus, .contact-form textarea:focus {
+    outline: none;
+    border-color: #e94560;
+  }
+  .contact-form button {
+    background: #e94560;
+    color: #fff;
+    border: none;
+    padding: 15px 45px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Poppins', sans-serif;
+  }
+  .contact-form button:hover { background: #c73650; transform: translateY(-2px); }
+
+  footer {
+    background: #0a2540;
+    color: #aaa;
+    padding: 50px 40px 25px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 35px;
+    max-width: 1150px;
+    margin: 0 auto 30px;
+  }
+  .footer-col h4 { color: #fff; margin-bottom: 15px; font-size: 18px; }
+  .footer-col a { display: block; color: #aaa; text-decoration: none; margin-bottom: 8px; font-size: 14px; transition: color 0.3s; }
+  .footer-col a:hover { color: #e94560; }
+  .footer-bottom {
+    text-align: center;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 14px;
+  }
+  .footer-bottom a { color: #e94560; text-decoration: none; }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    header { padding: 14px 20px; }
+    header h1 { font-size: 20px; }
+    nav a { margin-left: 12px; font-size: 13px; }
+    nav a.hub-link { padding: 7px 14px; font-size: 13px; }
+    .hero h2 { font-size: 34px; }
+    .hero p { font-size: 16px; }
+    section { padding: 50px 20px; }
+    .section-title { font-size: 28px; }
+    .about img { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Edu<span>Vision</span> Academy</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#courses">Courses</a>
+    <a href="#features">Features</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact">Contact</a>
+    <a href="bgteducationhub.html" class="hub-link">BGT Education Hub</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-content">
+    <h2>Learn. Grow. Succeed.</h2>
+    <p>Empowering students with quality education, expert guidance, and modern learning resources.</p>
+    <div class="hero-buttons">
+      <a href="#courses" class="btn">Explore Courses</a>
+      <a href="#contact" class="btn btn-outline">Get Started</a>
+    </div>
+  </div>
+</div>
+
+<div class="stats-banner">
+  <div class="stat-item">
+    <h3>10,000+</h3>
+    <p>Happy Students</p>
+  </div>
+  <div class="stat-item">
+    <h3>50+</h3>
+    <p>Expert Teachers</p>
+  </div>
+  <div class="stat-item">
+    <h3>100+</h3>
+    <p>Courses Available</p>
+  </div>
+  <div class="stat-item">
+    <h3>95%</h3>
+    <p>Success Rate</p>
+  </div>
+</div>
+
+<section id="about">
+  <h2 class="section-title fade-in">About Us</h2>
+  <p class="section-subtitle fade-in">Building future leaders through quality education</p>
+  <div class="about">
+    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800" alt="Students learning">
+    <div class="about-text fade-in">
+      <h3>Why Choose EduVision?</h3>
+      <p>EduVision Academy is a premier educational institution dedicated to providing high-quality learning experiences. Our mission is to make education accessible, engaging, and effective for every student.</p>
+      <ul class="about-features">
+        <li>Experienced and qualified faculty</li>
+        <li>Interactive online and offline classes</li>
+        <li>Comprehensive study materials</li>
+        <li>Personal mentorship and guidance</li>
+        <li>Flexible learning schedules</li>
+      </ul>
+      <a href="#contact" class="btn">Join Us Today</a>
+    </div>
+  </div>
+</section>
+
+<section id="courses" class="courses">
+  <h2 class="section-title fade-in">Our Courses</h2>
+  <p class="section-subtitle fade-in">Choose from a wide range of expert-led programs</p>
+  <div class="course-grid">
+    <div class="course-card fade-in">
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600" alt="Computer Science">
+      <div class="content">
+        <span class="tag">Popular</span>
+        <h4>Computer Science</h4>
+        <p>Programming, web development, and data science fundamentals with hands-on projects.</p>
+      </div>
+    </div>
+    <div class="course-card fade-in">
+      <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?w=600" alt="Mathematics">
+      <div class="content">
+        <span class="tag">Foundation</span>
+        <h4>Mathematics</h4>
+        <p>From basic algebra to advanced calculus, with problem-solving techniques and exam preparation.</p>
+      </div>
+    </div>
+    <div class="course-card fade-in">
+      <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600" alt="Science">
+      <div class="content">
+        <span class="tag">Research</span>
+        <h4>Science & Research</h4>
+        <p>Physics, chemistry, and biology with practical experiments and research-based learning.</p>
+      </div>
+    </div>
+    <div class="course-card fade-in">
+      <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600" alt="Business">
+      <div class="content">
+        <span class="tag">Career</span>
+        <h4>Business & Commerce</h4>
+        <p>Accounting, economics, marketing, and entrepreneurship skills for future business leaders.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <h2 class="section-title fade-in">Why Choose Us</h2>
+  <p class="section-subtitle fade-in">We provide everything you need to succeed</p>
+  <div class="features-grid">
+    <div class="feature-box fade-in">
+      <div class="feature-icon">🎓</div>
+      <h4>Expert Faculty</h4>
+      <p>Learn from experienced teachers and industry professionals.</p>
+    </div>
+    <div class="feature-box fade-in">
+      <div class="feature-icon">📚</div>
+      <h4>Quality Materials</h4>
+      <p>Comprehensive study notes, videos, and practice tests.</p>
+    </div>
+    <div class="feature-box fade-in">
+      <div class="feature-icon">💻</div>
+      <h4>Online Classes</h4>
+      <p>Attend live classes from anywhere, anytime.</p>
+    </div>
+    <div class="feature-box fade-in">
+      <div class="feature-icon">🏆</div>
+      <h4>Proven Results</h4>
+      <p>95% of our students achieve their academic goals.</p>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" class="testimonials">
+  <h2 class="section-title fade-in">What Our Students Say</h2>
+  <p class="section-subtitle fade-in">Real stories from real students</p>
+  <div class="testimonial-grid">
+    <div class="testimonial fade-in">
+      <div class="stars">★★★★★</div>
+      <p>"The faculty is amazing! I improved my grades significantly and gained confidence in my studies."</p>
+      <h5>— Ramesh Kumar</h5>
+      <small>Computer Science Student</small>
+    </div>
+    <div class="testimonial fade-in">
+      <div class="stars">★★★★★</div>
+      <p>"The online resources and interactive classes made learning easy and fun. Highly recommended!"</p>
+      <h5>— Suresh Reddy</h5>
+      <small>Mathematics Student</small>
+    </div>
+    <div class="testimonial fade-in">
+      <div class="stars">★★★★★</div>
+      <p>"EduVision Academy helped me crack my exams with excellent guidance and study material."</p>
+      <h5>— Venkat Rao</h5>
+      <small>Science Student</small>
+    </div>
+  </div>
+</section>
+
+<div class="cta-section">
+  <h2>Ready to Start Your Journey?</h2>
+  <p>Join thousands of students who are already learning and growing with us.</p>
+  <a href="#contact" class="btn" style="background:#fff; color:#0f3460;">Enroll Now</a>
+</div>
+
+<section id="contact">
+  <h2 class="section-title fade-in">Contact Us</h2>
+  <p class="section-subtitle fade-in">Have questions? We'd love to hear from you.</p>
+  <div class="contact fade-in">
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>EduVision Academy</h4>
+      <p style="font-size:14px; color:#aaa; line-height:1.6;">Empowering students with quality education and modern learning resources.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#about">About Us</a>
+      <a href="#courses">Courses</a>
+      <a href="#features">Features</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <a href="#">Study Materials</a>
+      <a href="#">Blog</a>
+      <a href="#">FAQs</a>
+      <a href="bgteducationhub.html">BGT Education Hub</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Info</h4>
+      <a href="#">📧 info@eduvision.com</a>
+      <a href="#">📞 +91 98765 43210</a>
+      <a href="#">📍 Bangalore, India</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 EduVision Academy. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms</a></p>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
