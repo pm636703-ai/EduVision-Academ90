@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,12 +17,15 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
+
 fbq('init', '1874478820352545');
 fbq('track', 'PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1874478820352545&ev=PageView&noscript=1"
-/></noscript>
+
+<noscript>
+<img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1874478820352545&ev=PageView&noscript=1"/>
+</noscript>
 <!-- End Meta Pixel Code -->
 
 <style>
@@ -40,7 +44,8 @@ overflow-x:hidden;
 }
 
 .wrapper{
-width:420px;
+width:100%;
+max-width:420px;
 min-height:100vh;
 padding:25px 18px;
 text-align:center;
@@ -49,19 +54,17 @@ position:relative;
 background:linear-gradient(180deg,#03261e,#064b38,#021b16);
 }
 
-/* Premium Grid */
 .wrapper::before{
 content:"";
 position:absolute;
 inset:0;
 background-image:
-linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
-linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+linear-gradient(rgba(255,255,255,0.06) 1px,transparent 1px),
+linear-gradient(90deg,rgba(255,255,255,0.06) 1px,transparent 1px);
 background-size:50px 50px;
 z-index:0;
 }
 
-/* Glow Effect */
 .wrapper::after{
 content:"";
 position:absolute;
@@ -74,6 +77,7 @@ top:50px;
 left:50%;
 transform:translateX(-50%);
 z-index:0;
+pointer-events:none;
 }
 
 .content{
@@ -86,10 +90,9 @@ width:120px;
 height:120px;
 padding:6px;
 border-radius:28px;
-margin:auto;
+margin:0 auto 18px;
 background:linear-gradient(135deg,#00ff95,#00c3ff);
 box-shadow:0 0 25px rgba(0,255,149,0.5);
-margin-bottom:18px;
 }
 
 .profile img{
@@ -161,7 +164,7 @@ padding:18px;
 border-radius:50px;
 font-size:22px;
 font-weight:600;
-color:white;
+color:#06251b;
 margin:25px 0;
 background:linear-gradient(90deg,#00ff95,#00c3ff);
 box-shadow:0 0 25px rgba(0,255,149,0.6);
@@ -201,8 +204,8 @@ padding:0 8px;
 position:fixed;
 bottom:20px;
 right:20px;
-width:70px;
-height:70px;
+width:60px;
+height:60px;
 border-radius:50%;
 background:linear-gradient(135deg,#00ff95,#00c3ff);
 display:flex;
@@ -224,6 +227,7 @@ to{transform:scale(1.1);}
 }
 </style>
 </head>
+
 <body>
 
 <div class="wrapper">
@@ -238,6 +242,7 @@ to{transform:scale(1.1);}
 <div class="subtext">Serious traders only • High accuracy insights</div>
 
 <div class="features">
+
 <div class="box">
 <h3>📊 Market Insights</h3>
 <p>Clear trend direction</p>
@@ -257,21 +262,25 @@ to{transform:scale(1.1);}
 <h3>📈 Consistency</h3>
 <p>Long-term growth</p>
 </div>
+
 </div>
 
 <a href="https://telegram.dog/+6SccBOH9hqxhNzU9" class="join-btn">
-<img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg">
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram">
 Join Telegram Now
 </a>
 
 <div class="footer">Managed by <span>Anna Group</span></div>
-<div class="disclaimer">Disclaimer: Not investment advice. Market involves risk. Educational purpose only.</div>
+
+<div class="disclaimer">
+Disclaimer: Not investment advice. Market involves risk. Educational purpose only.
+</div>
 
 </div>
 </div>
 
 <a href="https://telegram.dog/+6SccBOH9hqxhNzU9" class="telegram-float">
-<img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg">
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram">
 </a>
 
 </body>
